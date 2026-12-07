@@ -17,7 +17,6 @@ import {
   Package,
   ArrowRight,
   CheckCircle2,
-  Factory,
   ShieldCheck
 } from 'lucide-react';
 import { firebaseRuntimeInfo } from './firebase';
@@ -691,12 +690,16 @@ function MainApp() {
 
         <div className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-14 px-6 py-10 lg:grid-cols-[1.08fr_.92fr] lg:px-12 xl:px-16">
           <section className="hidden max-w-xl lg:block">
-            <div className="mb-10 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 shadow-lg shadow-black/10">
-                <Factory className="h-5 w-5 text-[#e3bf68]" />
+            <div className="mb-10 flex items-center gap-3.5">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white shadow-lg shadow-black/20">
+                <img
+                  src="/assets/aistudio/Logo_e8e90d09.jpg"
+                  alt="USA Distillers logo"
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div>
-                <p className="text-base font-extrabold tracking-tight">USA Distillers</p>
+                <p className="text-lg font-extrabold tracking-tight text-white">USA Distillers</p>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-100/55">
                   Great Usuthu Plant
                 </p>
@@ -730,11 +733,15 @@ function MainApp() {
 
           <section className="mx-auto w-full max-w-[29rem]">
             <div className="mb-7 flex items-center gap-3 lg:hidden">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-                <Factory className="h-5 w-5 text-[#e3bf68]" />
+              <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white shadow-md shadow-black/20">
+                <img
+                  src="/assets/aistudio/Logo_e8e90d09.jpg"
+                  alt="USA Distillers logo"
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div>
-                <p className="font-extrabold">USA Distillers ERP</p>
+                <p className="font-extrabold text-white">USA Distillers ERP</p>
                 <p className="text-xs text-emerald-100/60">Great Usuthu Plant</p>
               </div>
             </div>

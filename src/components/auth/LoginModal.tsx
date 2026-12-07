@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ChevronDown,
-  Factory,
   Info,
   Lock,
   Mail,
@@ -146,8 +145,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
       >
         <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-950 text-[#e3bf68]">
-              <Factory className="h-5 w-5" />
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+              <img
+                src="/assets/aistudio/Logo_e8e90d09.jpg"
+                alt="USA Distillers logo"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div>
               <p className="text-sm font-extrabold text-slate-950">USA Distillers ERP</p>
