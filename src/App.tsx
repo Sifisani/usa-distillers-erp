@@ -677,68 +677,63 @@ function MainApp() {
 
   if (!currentUser) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-[#0d2d23] font-sans text-white">
-        <div className="absolute inset-0 opacity-40" aria-hidden="true">
-          <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#1d5843] blur-3xl" />
-          <div className="absolute -bottom-56 right-0 h-[38rem] w-[38rem] rounded-full bg-[#b89447]/20 blur-3xl" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.025)_1px,transparent_1px)] bg-[size:48px_48px]" />
+      <main className="relative min-h-dvh bg-[#0e2c23] font-sans text-white">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,#153d30,transparent_42%),radial-gradient(ellipse_at_82%_100%,#203626,transparent_32%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(#ffffff03_1px,transparent_1px),linear-gradient(90deg,#ffffff03_1px,transparent_1px)] bg-size-[48px_48px]" />
         </div>
 
-        <div className="relative mx-auto grid min-h-screen w-full max-w-7xl items-center gap-14 px-6 py-10 lg:grid-cols-[1.08fr_.92fr] lg:px-12 xl:px-16">
-          <section className="hidden max-w-xl lg:block">
-            <div className="mb-10 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 shadow-lg shadow-black/10">
-                <Factory className="h-5 w-5 text-[#e3bf68]" />
+        <div className="relative mx-auto grid min-h-dvh w-full max-w-[1280px] content-center items-center gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-12 xl:px-16">
+          <section className="mx-auto w-full max-w-[29rem] lg:mx-0 lg:max-w-xl" aria-labelledby="operations-title">
+            <div className="mb-7 flex items-center gap-3.5 lg:mb-9">
+              <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-[13px] border border-[#d9edaa] bg-[#527d26] shadow-lg shadow-black/15" aria-hidden="true">
+                <Factory className="size-5 text-[#fff1a0]" />
+                <img
+                  src="/assets/aistudio/Screenshot_2024-01-26_104006_cd1bebac.png"
+                  alt=""
+                  className="absolute inset-0 size-full object-fill"
+                  onError={(event) => { event.currentTarget.hidden = true; }}
+                />
               </div>
               <div>
-                <p className="text-base font-extrabold tracking-tight">USA Distillers</p>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-100/55">Great Usuthu Plant</p>
+                <p className="text-lg leading-6 font-extrabold tracking-tight">USA Distillers</p>
+                <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#8db6a8]">Great Usuthu Plant</p>
               </div>
             </div>
 
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#e3bf68]">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-[#f0be60] lg:mb-5">
               Plant operations, connected
             </p>
-            <h1 className="max-w-lg text-4xl font-extrabold leading-[1.08] tracking-[-0.04em] text-white xl:text-5xl">
+            <h1 id="operations-title" className="max-w-[32rem] text-[clamp(1.875rem,4vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-white">
               Keep every asset, work order and team in motion.
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-7 text-emerald-50/65">
+            <p className="mt-4 max-w-[32rem] text-base leading-7 text-[#a5c0b7] lg:mt-6">
               One secure workspace for maintenance planning, equipment health, engineering workflows and real-time plant visibility.
             </p>
 
-            <div className="mt-10 grid max-w-lg grid-cols-2 gap-3">
+            <ul className="mt-10 hidden max-w-lg grid-cols-2 gap-3 lg:grid">
               {[
                 'Real-time work orders',
                 'Asset maintenance',
                 'Role-based access',
                 'Operational reporting'
               ].map((benefit) => (
-                <div key={benefit} className="flex items-center gap-2.5 text-sm font-semibold text-emerald-50/85">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e3bf68]" />
+                <li key={benefit} className="flex items-center gap-2.5 text-sm font-semibold text-[#d9e9e3]">
+                  <CheckCircle2 className="size-4 shrink-0 text-[#f0be60]" aria-hidden="true" />
                   {benefit}
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
-          <section className="mx-auto w-full max-w-[29rem]">
-            <div className="mb-7 flex items-center gap-3 lg:hidden">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-                <Factory className="h-5 w-5 text-[#e3bf68]" />
-              </div>
-              <div>
-                <p className="font-extrabold">USA Distillers ERP</p>
-                <p className="text-xs text-emerald-100/60">Great Usuthu Plant</p>
-              </div>
-            </div>
-
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white text-slate-900 shadow-[0_28px_80px_rgba(0,0,0,.28)]">
-              <div className="p-7 sm:p-9">
+          <section className="mx-auto w-full max-w-[29rem]" aria-labelledby="welcome-title">
+            <div className="rounded-2xl border border-white/15 bg-[#fefefe] text-slate-900 shadow-[0_28px_72px_rgba(0,0,0,.20)]">
+              <div className="p-6 sm:p-9">
                 <div className="mb-8">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-950 text-[#e3bf68]">
-                    <ShieldCheck className="h-5 w-5" />
+                  <div className="mb-5 grid size-11 place-items-center rounded-xl bg-[#032c24] text-[#f0be60]">
+                    <ShieldCheck className="size-5" aria-hidden="true" />
                   </div>
-                  <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-slate-950">Welcome back</h2>
+                  <h2 id="welcome-title" className="text-2xl font-extrabold tracking-[-0.03em] text-slate-950">Welcome back</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-500">
                     Sign in with your company account to access the plant workspace.
                   </p>
@@ -764,39 +759,35 @@ function MainApp() {
                       setAuthBusy(false);
                     }
                   }}
-                  className="group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#123d2f] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0d3025] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-wait disabled:opacity-60"
+                  className="group flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#123b2f] px-3 py-3.5 text-sm font-bold text-white shadow-sm motion-safe:transition hover:bg-[#0d3025] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-wait"
                 >
                   {authBusy ? 'Opening secure sign-in…' : 'Continue with Google Workspace'}
-                  {!authBusy && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
+                  {!authBusy && <ArrowRight className="size-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />}
                 </button>
 
                 <div className="my-5 flex items-center gap-3">
                   <div className="h-px flex-1 bg-slate-200" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">or</span>
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">or</span>
                   <div className="h-px flex-1 bg-slate-200" />
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setIsLoginModalOpen(true)}
-                  className="w-full cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                  aria-haspopup="dialog"
+                  className="min-h-12 w-full cursor-pointer rounded-xl border border-[#c5d1e0] bg-white px-3 py-3.5 text-sm font-bold text-slate-800 motion-safe:transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 >
                   Sign in with company email
                 </button>
 
-                <div className="mt-7 flex items-center justify-center gap-2 text-xs font-medium text-slate-400">
-                  <ShieldCheck className="h-3.5 w-3.5" />
+                <div className="mt-7 flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
+                  <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
                   Protected company workspace
                 </div>
               </div>
-              {!firebaseRuntimeInfo.isProduction && (
-                <div className="border-t border-slate-100 bg-slate-50 px-7 py-3 text-center text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
-                  Development environment
-                </div>
-              )}
             </div>
 
-            <p className="mt-6 text-center text-xs leading-5 text-emerald-100/45">
+            <p className="mt-6 text-center text-xs leading-5 text-[#8db6a8]">
               Authorized personnel only · Access is monitored and protected
             </p>
           </section>
